@@ -7,7 +7,7 @@
   "repo": "artist-tags-note-img",
   "base": "https://hiimmani.github.io/artist-tags-note-img/"
  },
- "updated": "2026-11-29T20:18:01.033Z",
+ "updated": "2026-12-01T18:09:14.394Z",
  "items": [
   {
    "id": "muzgzyd2j07hz",
@@ -12089,6 +12089,38 @@
    ],
    "ts": 1795983429018,
    "no": 738
+  },
+  {
+   "id": "mx50gvferlmec",
+   "name": "hinoue itaru",
+   "tags": [],
+   "imgs": [
+    {
+     "k": "mx50gvferlmec",
+     "w": 832,
+     "h": 1216,
+     "thumb": "thumbs/mx50gvferlmec.webp",
+     "src": "images/mx50gvferlmec.webp"
+    }
+   ],
+   "ts": 1796148545286,
+   "no": 739
+  },
+  {
+   "id": "mx50gvfo1h502",
+   "name": "euyueuy",
+   "tags": [],
+   "imgs": [
+    {
+     "k": "mx50gvfo1h502",
+     "w": 832,
+     "h": 1216,
+     "thumb": "thumbs/mx50gvfo1h502.webp",
+     "src": "images/mx50gvfo1h502.webp"
+    }
+   ],
+   "ts": 1796148545287,
+   "no": 740
   }
  ]
 }
