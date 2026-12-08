@@ -56,7 +56,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 input,select,textarea{font:inherit;color:inherit}
 
 /* ── 헤더 ───────────────────────────── */
-h1{margin:0;font-size:29px;font-weight:650;letter-spacing:-.055em;line-height:1.35;color:var(--c-title);padding:0 32px}
+h1{margin:0;font-size:29px;font-weight:650;letter-spacing:-.055em;line-height:1.35;color:var(--c-title);padding-right:32px}
 .sub{white-space:pre-line;margin:7px 0 0;font-weight:400;font-size:12px;line-height:1.8;color:var(--c-sub)}
 #editHead{display:none;box-shadow:var(--shadow);margin:12px 0 0;font-weight:500;border:1px solid #eee7f5;color:#85719a;border-radius:7px;padding:5px 9px;font-size:10px;background:#fbf8fd}
 #editHead.on{display:inline-block}
@@ -110,14 +110,14 @@ h1{margin:0;font-size:29px;font-weight:650;letter-spacing:-.055em;line-height:1.
 .lb{position:fixed;inset:0;z-index:100;display:none;background:#32244055;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .lb.on{display:block}
 .lb-scroll{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(82px + env(safe-area-inset-top,0px)) 42px calc(18px + var(--safe-b))}
-/* 이미지와 정보칸을 같은 너비로: 화면 높이(--lbh)와 첫 사진 비율(--ar)로 너비를 정한다 */
-.lb-inner{margin:0 auto;width:min(100%,480px,max(240px,calc(var(--lbh) * var(--ar,.684))))}
+/* 이미지 너비(--lbw)는 화면 높이(--lbh)와 첫 사진 비율(--ar)로 정하고, 정보칸은 그보다 양쪽 24px 넓게 */
+.lb-inner{--lbw:min(480px,max(240px,calc(var(--lbh) * var(--ar,.684))));margin:0 auto;width:min(100%,calc(var(--lbw) + 48px))}
 
 /* 그림 비율을 그대로 살린다. 위아래에 빈 칸이 생기지 않는다.
    불러오기 전에도 자리가 흔들리지 않도록 비율은 인라인으로 넣어 준다. */
 /* 상세 이미지: 화면 높이 기준으로 최대 크기를 정해 너무 커지지 않게 (--ar = 가로/세로 비율) */
 .lb{--lbh:52dvh}
-.lb-img{width:100%;height:auto;display:block;background:var(--c-imgbg);box-shadow:none;margin-bottom:10px;border-radius:10px}
+.lb-img{width:min(100%,var(--lbw));margin-left:auto;margin-right:auto;height:auto;display:block;background:var(--c-imgbg);box-shadow:none;margin-bottom:10px;border-radius:10px}
 .lb-info{margin-top:16px;box-shadow:none;border:1px solid #e6deee;background:#fefdfd;border-radius:12px;padding:17px}
 #lbName{display:flex;line-height:1.35;border-radius:14px;transition:background .14s;font-size:16px;font-weight:600;align-items:center;gap:8px;margin:0;padding:0;width:100%;text-align:left;color:#5a456e}
 #lbName .ci{font-size:14px;display:flex;align-items:center;justify-content:center;width:16px;height:16px;margin:0;flex:none}
@@ -138,7 +138,7 @@ h1{margin:0;font-size:29px;font-weight:650;letter-spacing:-.055em;line-height:1.
 .lb-top{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;z-index:4;pointer-events:none;height:46px}
 .lb-top>*{pointer-events:auto}
 .icob{display:grid;place-items:center;line-height:1;width:32px;height:32px;font-size:19px;box-shadow:none;background:#fefcfc;color:#876e9f;border-radius:9px}
-.lb-pos{font-weight:750;font-variant-numeric:tabular-nums;padding:5px 9px;font-size:11px;box-shadow:none;background:#fefdfd;color:#927ba8;border-radius:8px}
+.lb-pos{display:flex;align-items:center;height:32px;box-sizing:border-box;font-weight:750;font-variant-numeric:tabular-nums;padding:0 10px;font-size:11px;box-shadow:none;background:#fefdfd;color:#927ba8;border-radius:9px}
 
 /* 좌우 넘김 화살표 — 폰에서도 보이게 */
 .nav{position:fixed;top:50%;transform:translateY(-50%);display:grid;place-items:center;line-height:1;z-index:3;width:32px;height:32px;font-size:19px;box-shadow:none;background:#fefcfc;color:#876e9f;border-radius:9px}
@@ -197,7 +197,7 @@ label.f .tip{color:var(--c-hint);font-weight:500;display:block;margin-top:5px}
 @keyframes sk{to{background-position:-220% 0}}
 
 /* ── 그 밖의 요소 ────────────────────── */
-header{text-align:center;position:relative;padding:30px 0 22px;border-bottom:1px solid #e7e2ec}
+header{text-align:left;position:relative;padding:30px 0 22px;border-bottom:1px solid #e7e2ec}
 .item-no{display:block;line-height:1.5;font-variant-numeric:tabular-nums;font-size:8px;font-weight:500;letter-spacing:.1em;color:#afa0be;margin-bottom:3px}
 .tg:empty{display:none}
 .sheet h3{font-weight:600;margin:2px 0 18px;color:#4d405a;font-size:17px;letter-spacing:-.03em}
@@ -235,7 +235,7 @@ label.f .taginput input{border:0!important;background:transparent;padding:5px 3p
 /* ── 페이지 틀 · 상태별 스타일 ────────── */
 .wrap{max-width:1060px;min-height:100vh;margin:auto;padding:0 34px;background:#fdfcfa;border-left:1px solid #eae7e3;border-right:1px solid #eae7e3}
 header:after{content:'';position:absolute;top:0;right:5px;width:22px;height:47px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);background:#ede3f6}
-.notebook-label{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:16px;font-size:9px;font-weight:600;letter-spacing:.19em;color:#9a89ab}
+.notebook-label{display:flex;align-items:center;gap:9px;margin-bottom:16px;font-size:9px;font-weight:600;letter-spacing:.19em;color:#9a89ab}
 .notebook-mark{display:grid;place-items:center;width:29px;height:32px;border-radius:8px;transform:rotate(-5deg);background:#f8f3fc;color:#9b7fb7}
 .notebook-mark svg{width:20px;height:20px}
 #q::placeholder{color:#aaa0b4;font-weight:400;font-size:inherit;line-height:normal;text-align:left}
@@ -353,7 +353,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #a685c7;outline-offs
   .cphint{font-size:13px}
   .lb-tags .t{font-size:14px}
   .lb-actions button,.lb-navrow button{font-size:15px}
-  .lb-pos{font-size:14px}
+  .lb-pos{font-size:14px;height:40px;padding:0 14px}   /* X 버튼(40px)과 같은 높이 */
   .icob,.nav{width:40px;height:40px;font-size:24px}
   #toast{font-size:14px}
   :is(#deleteDialog,#resumeDialog) h3{font-size:20px}
