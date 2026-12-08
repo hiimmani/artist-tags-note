@@ -7,7 +7,7 @@
   "repo": "artist-tags-note-img",
   "base": "https://hiimmani.github.io/artist-tags-note-img/"
  },
- "updated": "2026-12-08T02:14:36.143Z",
+ "updated": "2026-12-08T02:16:25.467Z",
  "items": [
   {
    "id": "muzgzyd2j07hz",
@@ -12889,54 +12889,6 @@
    ],
    "ts": 1796695748567,
    "no": 788
-  },
-  {
-   "id": "mxe2fzembs8g4",
-   "name": "slugbox",
-   "tags": [],
-   "imgs": [
-    {
-     "k": "mxe2fzembs8g4",
-     "w": 832,
-     "h": 1216,
-     "thumb": "thumbs/mxe2fzembs8g4.webp",
-     "src": "images/mxe2fzembs8g4.webp"
-    }
-   ],
-   "ts": 1796696058620,
-   "no": 789
-  },
-  {
-   "id": "mxe2fzenjmgqr",
-   "name": "kanon (kurogane_knights)",
-   "tags": [],
-   "imgs": [
-    {
-     "k": "mxe2fzenjmgqr",
-     "w": 832,
-     "h": 1216,
-     "thumb": "thumbs/mxe2fzenjmgqr.webp",
-     "src": "images/mxe2fzenjmgqr.webp"
-    }
-   ],
-   "ts": 1796696058621,
-   "no": 790
-  },
-  {
-   "id": "mxe2fzeqctd6z",
-   "name": "mizuki hitoshi",
-   "tags": [],
-   "imgs": [
-    {
-     "k": "mxe2fzeqctd6z",
-     "w": 832,
-     "h": 1216,
-     "thumb": "thumbs/mxe2fzeqctd6z.webp",
-     "src": "images/mxe2fzeqctd6z.webp"
-    }
-   ],
-   "ts": 1796696058622,
-   "no": 791
   }
  ]
 }
