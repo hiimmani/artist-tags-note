@@ -109,32 +109,34 @@ h1{margin:0;font-size:29px;font-weight:650;letter-spacing:-.055em;line-height:1.
 /* ── 라이트박스 ─────────────────────── */
 .lb{position:fixed;inset:0;z-index:100;display:none;background:#32244055;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .lb.on{display:block}
-.lb-scroll{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(82px + env(safe-area-inset-top,0px)) 42px calc(18px + var(--safe-b))}
+.lb-scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-gutter:stable both-edges;-webkit-overflow-scrolling:touch;padding:calc(82px + env(safe-area-inset-top,0px)) 42px calc(12px + var(--safe-b))}
 /* 이미지 너비(--lbw)는 화면 높이(--lbh)와 첫 사진 비율(--ar)로 정하고, 정보칸은 그보다 양쪽 24px 넓게 */
-.lb-inner{--lbw:min(480px,max(240px,calc(var(--lbh) * var(--ar,.684))));margin:0 auto;width:min(100%,calc(var(--lbw) + 48px))}
+.lb-inner{--lbw:min(480px,max(var(--lbmin,240px),calc(var(--lbh) * var(--ar,.684))));margin:0 auto;width:min(100%,max(var(--infomin,0px),calc(var(--lbw) + 80px)))}
 
 /* 그림 비율을 그대로 살린다. 위아래에 빈 칸이 생기지 않는다.
    불러오기 전에도 자리가 흔들리지 않도록 비율은 인라인으로 넣어 준다. */
 /* 상세 이미지: 화면 높이 기준으로 최대 크기를 정해 너무 커지지 않게 (--ar = 가로/세로 비율) */
 .lb{--lbh:52dvh}
+.lb-img:last-child{margin-bottom:0!important}
 .lb-img{width:min(100%,var(--lbw));margin-left:auto;margin-right:auto;height:auto;display:block;background:var(--c-imgbg);box-shadow:none;margin-bottom:10px;border-radius:10px}
 .lb-info{margin-top:16px;box-shadow:none;border:1px solid #e6deee;background:#fefdfd;border-radius:12px;padding:17px}
-#lbName{display:flex;line-height:1.35;border-radius:14px;transition:background .14s;font-size:16px;font-weight:600;align-items:center;gap:8px;margin:0;padding:0;width:100%;text-align:left;color:#5a456e}
+/* min-height: 이름 칸을 늘 두 줄 높이로 잡아, 이름 길이가 달라도 이전/다음 버튼이 같은 자리에 있게 */
+#lbName{display:flex;line-height:1.35;min-height:2.7em;border-radius:14px;transition:background .14s;font-size:16px;font-weight:600;align-items:center;gap:8px;margin:0;padding:0;width:100%;text-align:left;color:#5a456e}
 #lbName .ci{font-size:14px;display:flex;align-items:center;justify-content:center;width:16px;height:16px;margin:0;flex:none}
 @media (hover:hover){#lbName:hover{background:var(--rose-chip)}}
 #lbName:active{background:var(--rose-soft)}
-.cphint{margin:9px 0 0;color:var(--c-hint);font-weight:600;font-size:10px}
-.lb-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.cphint{margin:6px 0 0;color:var(--c-hint);font-weight:600;font-size:10px}
+.lb-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .lb-tags .t{font-weight:700;font-size:11px;padding:4px 8px;border-radius:6px}
-.lb-tags .none{color:var(--c-faint);font-size:13px;padding:7px 0;font-weight:600}
-.lb-actions{display:flex;gap:9px;margin-top:12px}
+.lb-tags .none{color:var(--c-faint);font-size:13px;padding:2px 0;font-weight:600}
+.lb-actions{display:flex;gap:9px;margin-top:9px}
 .lb-navrow{display:flex;gap:9px;margin-top:14px}
-.lb-navrow button{flex:1;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:750;padding:8px;font-size:12px;color:#886ea2;border-radius:8px;background:#fff;border:1px solid #e6deee;touch-action:manipulation}
+.lb-navrow button{flex:1;white-space:nowrap;line-height:inherit;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:750;padding:8px;font-size:12px;color:#886ea2;border-radius:8px;background:#fff;border:1px solid #e6deee;touch-action:manipulation}
 .lb-navrow button svg{width:1.15em;height:1.15em;flex:none}
 .lb-navrow button:active{background:#f6f0fb}
 .lb-navrow button:disabled{opacity:.35;pointer-events:none}
 @media (hover:hover){.lb-navrow button:hover{background:#f6f0fb}}
-.lb-actions button{flex:1;white-space:nowrap;font-weight:750;padding:8px;font-size:12px;color:#886ea2;border-radius:8px;background:#f6f0fb}
+.lb-actions button{flex:1;white-space:nowrap;font-weight:750;padding:8px;font-size:12px;color:#886ea2;border-radius:8px;background:#f6f0fb;border:1px solid transparent;line-height:inherit}
 .lb-top{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;z-index:4;pointer-events:none;height:46px}
 .lb-top>*{pointer-events:auto}
 .icob{display:grid;place-items:center;line-height:1;width:32px;height:32px;font-size:19px;box-shadow:none;background:#fefcfc;color:#876e9f;border-radius:9px}
@@ -279,7 +281,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #a685c7;outline-offs
   .fab{right:16px}
 }
 @media (min-width:720px){
-  .sheet-box{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);max-height:88vh;border-radius:18px;padding:24px;width:480px}
+  .sheet-box{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);max-height:88vh;max-height:calc(100dvh - 32px);border-radius:18px;padding:24px;width:480px;scrollbar-width:thin;scrollbar-color:#dccfe8 transparent}
   .fab{right:max(26px,calc((100vw - 1060px)/2 + 26px))}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -387,8 +389,8 @@ button:focus-visible,select:focus-visible{outline:2px solid #a685c7;outline-offs
 .cat-tab:focus-visible{outline:2px solid #b59bcf;outline-offset:-2px}
 @media (min-width:700px){
   .lb-top{top:18px;padding:0 22px}
-  .lb{--lbh:clamp(300px,calc(100dvh - 400px),560px)}   /* 정보칸·버튼까지 한 화면에 들어오게 */
-  .lb-scroll{padding-top:70px}
+  .lb{--lbh:clamp(240px,calc(100dvh - 385px),560px);--lbmin:160px;--infomin:360px}   /* 이름 두 줄 + 관리자 버튼까지 한 화면에 */
+  .lb-scroll{padding-top:66px;padding-bottom:12px}
 }
 @media (min-width:700px){.cat-tab{font-size:15px;padding:10px 18px 11px}.cat-tab .n{font-size:12px}}
 
@@ -407,9 +409,9 @@ button:focus-visible,select:focus-visible{outline:2px solid #a685c7;outline-offs
   #backToTop svg{width:26px;height:26px}
 }
 @media (max-width:699px){
-  .lb{--lbh:min(85vw,45dvh)}
+  .lb{--lbh:min(85vw,45dvh);--infomin:340px}
   .lb-scroll{padding-top:calc(62px + env(safe-area-inset-top,0px));padding-left:72px;padding-right:72px}
-  .lb-scroll{padding-left:60px;padding-right:60px}
+  .lb-scroll{padding-left:20px;padding-right:20px}
   .lb .nav{width:36px;height:36px;padding:0;border-radius:10px;font-size:24px;touch-action:manipulation;box-shadow:0 2px 10px #49365c18}
   .lb .nav.prev{left:max(12px,env(safe-area-inset-left,0px))}
   .lb .nav.next{right:max(12px,env(safe-area-inset-right,0px))}
@@ -422,6 +424,13 @@ button:focus-visible,select:focus-visible{outline:2px solid #a685c7;outline-offs
 .set-tabs button{position:relative;padding:8px 14px 9px;font-size:13px;font-weight:500;color:#a497b2;border-radius:6px 6px 0 0}
 .set-tabs button[aria-selected="true"]{color:#5f467a;font-weight:650}
 .set-tabs button[aria-selected="true"]::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:2px;background:#8b6aab}
+/* 두 탭을 같은 칸에 겹쳐 두어, 탭을 바꿔도 창 크기·버튼 위치가 그대로 */
+.set-panes{display:grid}
+.set-pane{grid-area:1/1;display:flex;flex-direction:column;min-width:0;visibility:hidden}
+.set-pane.on{visibility:visible}
+.set-pane>.btns{margin-top:auto;padding-top:12px}
+/* PC 에서는 저장소 이름과 브랜치를 한 줄에 놓아 설정 창이 작은 노트북 화면에도 다 들어가게 */
+@media (min-width:720px){.f-row{display:grid;grid-template-columns:2fr 1fr;gap:12px}}
 @media (min-width:700px){.set-tabs button{font-size:15px;padding:10px 18px 11px}}
 #adminDismiss,#setClose{width:44px;height:44px;border:0;background:transparent;color:inherit;font-size:24px}
 
@@ -464,8 +473,8 @@ button:focus-visible,select:focus-visible{outline:2px solid #a685c7;outline-offs
   .site-credit{font-size:13px}
   .lb-img{margin-bottom:12px}
   .lb-info{margin-top:14px;padding:18px 20px}
-  #lbName{font-size:25px}
-  #lbName .ci,#lbName .ci svg{width:22px;height:22px}
+  #lbName{font-size:24px}
+  #lbName .ci,#lbName .ci svg{width:20px;height:20px}
   .cphint{font-size:15px}
   .lb-tags .t{font-size:16px}
   .lb-tags .none{font-size:15px}
@@ -1417,13 +1426,14 @@ async function openLB(i){
   if(i < 0 || i >= S.view.length) return;
   S.cur = i;
   const it = S.view[i], im = imgsOf(it);
-  $('#lbName').querySelector('.t').textContent = it.name || '제목 없음';
+  // 긴 아이디는 _ 뒤에서 줄을 바꿔 ')' 같은 한 글자만 다음 줄로 넘어가지 않게
+  $('#lbName').querySelector('.t').innerHTML = esc(it.name || '제목 없음').replace(/_/g, '_<wbr>');
   $('#lbName').classList.remove('copied');
   const tg = tagsOf(it);
   $('#lbTags').innerHTML = tg.length
     ? tg.map(t => `<button class="t" data-t="${esc(t)}">#${esc(t)}</button>`).join('')
     : '<span class="none">태그 없음</span>';
-  $('#lbPos').textContent = `${S.tab === 'fav' ? CATS[catOf(it)] + ' · ' : ''}NO. ${String(it.no || S.items.indexOf(it) + 1).padStart(4, '0')} · ${i + 1} / ${S.view.length}`;
+  $('#lbPos').textContent = `${S.tab === 'fav' ? CATS[catOf(it)] + ' · ' : ''}NO. ${String(it.no || S.items.indexOf(it) + 1).padStart(4, '0')} · ${(currentPage - 1) * PAGE_SIZE + i + 1} / ${S.filtered.length}`;
   $('#lbActions').style.display = S.admin ? 'flex' : 'none';
   $('#lbPrev').disabled = currentPage === 1 && i === 0;
   $('#lbNext').disabled = currentPage === Math.ceil(S.filtered.length/PAGE_SIZE) && i === S.view.length - 1;
@@ -1483,6 +1493,9 @@ $('#lbTags').addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if(!$('#lb').classList.contains('on')) return;
+  // 수정 창이 위에 떠 있거나 글자를 입력하는 중이면 상세 보기는 반응하지 않는다
+  // (Esc 한 번에 둘 다 닫히거나, 이름 칸에서 ← → 로 커서를 옮길 때 뒤 사진이 넘어가는 것 방지)
+  if($('#sheet').classList.contains('on') || (e.target instanceof Element && e.target.closest('input,textarea,select,dialog'))) return;
   if(e.key === 'Escape') closeLB();
   if(e.key === 'ArrowLeft') openLB(S.cur - 1);
   if(e.key === 'ArrowRight') openLB(S.cur + 1);
@@ -2073,25 +2086,35 @@ $('#lbDel').onclick = async () => {
 };
 
 /* ── 제목·썸네일 ───────────────────────────────────── */
-// 설정 창 머리: 관리자일 때는 '사이트' / '관리자 계정' 탭으로 한 창에서 바꾼다
-function settingsHead(active){
-  return `<h3 class="admin-heading">설정<button id="setClose" type="button" aria-label="닫기">×</button></h3>
+/* ── 설정 (사이트 / 관리자 계정) ───────────────────────── */
+// 두 탭을 한 번에 그려 두고 보이는 쪽만 바꾼다.
+// 탭을 오가도 적던 내용이 그대로 남고, 창 크기와 위치도 변하지 않는다.
+function settingsSheet(active){
+  sheet(`<h3 class="admin-heading">설정<button id="setClose" type="button" aria-label="닫기">×</button></h3>
     <div class="set-tabs" role="tablist">
-      <button type="button" role="tab" data-set="site" aria-selected="${active === 'site'}">사이트</button>
-      <button type="button" role="tab" data-set="admin" aria-selected="${active === 'admin'}">관리자 계정</button>
-    </div>`;
-}
-function bindSettingsHead(){
-  $('#setClose') && ($('#setClose').onclick = closeSheet);
-  document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
-    if(b.getAttribute('aria-selected') === 'true') return;
-    (b.dataset.set === 'site' ? headSheet : adminSheet)();
+      <button type="button" role="tab" data-set="site">사이트</button>
+      <button type="button" role="tab" data-set="admin">관리자 계정</button>
+    </div>
+    <div class="set-panes">
+      <div class="set-pane" data-pane="site" role="tabpanel">${siteFormHTML()}</div>
+      <div class="set-pane" data-pane="admin" role="tabpanel">${adminFormHTML()}</div>
+    </div>`);
+  $('#setClose').onclick = closeSheet;
+  const show = key => document.querySelectorAll('[data-set]').forEach(b => {
+    const on = b.dataset.set === key;
+    b.setAttribute('aria-selected', on);
+    document.querySelector(`[data-pane="${b.dataset.set}"]`).classList.toggle('on', on);
   });
+  document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => show(b.dataset.set));
+  show(active);
+  bindSiteForm();
+  bindAdminForm();
 }
-function headSheet(){
-  sheet(settingsHead('site') + `
+function headSheet(){ settingsSheet('site'); }
+function siteFormHTML(){
+  return `
     <label class="f"><span>제목</span><input id="hT" autocomplete="off"></label>
-    <label class="f"><span>소제목</span><textarea id="hS" rows="2"></textarea>
+    <label class="f"><span>소제목</span><textarea id="hS" rows="4"></textarea>
       <span class="tip">제목보다 작게 표시됩니다. 엔터로 줄을 바꿀 수 있어요. 비워두면 숨겨집니다.</span></label>
     <label class="f"><span>링크 썸네일</span>
       <div class="one" id="hCoverZone">
@@ -2104,10 +2127,11 @@ function headSheet(){
       <input type="file" id="hCoverFile" accept="image/*" hidden>
     </label>
     <div class="btns">
-      <button class="btn" id="cancel">취소</button>
-      <button class="btn pri" id="save">저장</button>
-    </div>`);
-  bindSettingsHead();
+      <button class="btn" id="hCancel">취소</button>
+      <button class="btn pri" id="hSave">저장</button>
+    </div>`;
+}
+function bindSiteForm(){
   $('#hT').value = S.site.title; $('#hS').value = S.site.sub;
 
   let coverFile = null;
@@ -2126,9 +2150,9 @@ function headSheet(){
   zone.ondragleave = () => zone.classList.remove('over');
   zone.ondrop = e => { e.preventDefault(); zone.classList.remove('over'); setCover(e.dataTransfer.files[0]); };
 
-  $('#cancel').onclick = closeSheet;
-  $('#save').onclick = async () => {
-    const b = $('#save'); b.disabled = true; b.textContent = '저장 중…';
+  $('#hCancel').onclick = closeSheet;
+  $('#hSave').onclick = async () => {
+    const b = $('#hSave'); b.disabled = true; b.textContent = '저장 중…';
     const prev = { ...S.site };
     S.site = { title: $('#hT').value.trim() || DEF.title, sub: $('#hS').value.trim(), cover: coverFile ? Date.now().toString(36) : (prev.cover || '') };
     try{
@@ -2170,32 +2194,40 @@ function confirmDelete(message){
 
 $('#sheet').addEventListener('click', e=>{if(e.target===e.currentTarget && $('#adminDismiss')) closeSheet();});
 function adminSheet(){
-  const c = S.cfg || { owner: '', repo: '', branch: 'main', token: '' };
-  sheet((S.admin ? settingsHead('admin') : `
-    <h3 class="admin-heading">관리자 로그인<button id="adminDismiss" type="button" aria-label="닫기">×</button></h3>`) + `
+  if(S.admin) return settingsSheet('admin');
+  // 아직 로그인 전이면 관리자 로그인 창만 띄운다
+  sheet(`<h3 class="admin-heading">관리자 로그인<button id="adminDismiss" type="button" aria-label="닫기">×</button></h3>` + adminFormHTML());
+  $('#adminDismiss').onclick = closeSheet;
+  bindAdminForm();
+}
+function adminFormHTML(){
+  return `
     <div class="note">
       GitHub <b>토큰을 입력한 이 기기에서만</b> 편집 버튼이 나타납니다.
       <br>토큰은 이 브라우저에 저장되며 GitHub 인증에 사용됩니다.
     </div>
     <label class="f"><span>GitHub 사용자명</span><input id="cOwner" autocomplete="off"></label>
-    <label class="f"><span>저장소 이름</span><input id="cRepo" autocomplete="off"></label>
-    <label class="f"><span>브랜치</span><input id="cBranch" autocomplete="off"></label>
+    <div class="f-row">
+      <label class="f"><span>저장소 이름</span><input id="cRepo" autocomplete="off"></label>
+      <label class="f"><span>브랜치</span><input id="cBranch" autocomplete="off"></label>
+    </div>
     <label class="f"><span>액세스 토큰</span><input id="cToken" type="password" autocomplete="off">
       <span class="tip">Settings → Developer settings → Fine-grained tokens →
       사이트 저장소와 이미지 저장소(<code>…-img</code>) 둘 다 선택 → Permissions 에 <code>Contents: Read and write</code></span></label>
     <div class="btns">
-      ${S.cfg ? '<button class="btn" id="out">로그아웃</button>' : '<button class="btn" id="cancel">취소</button>'}
-      <button class="btn pri" id="save">확인</button>
-    </div>`);
-  $('#adminDismiss') && ($('#adminDismiss').onclick = closeSheet);
-  bindSettingsHead();
+      ${S.cfg ? '<button class="btn" id="cOut">로그아웃</button>' : '<button class="btn" id="cCancel">취소</button>'}
+      <button class="btn pri" id="cSave">확인</button>
+    </div>`;
+}
+function bindAdminForm(){
+  const c = S.cfg || { owner: '', repo: '', branch: 'main', token: '' };
   $('#cOwner').value = c.owner; $('#cRepo').value = c.repo;
   $('#cBranch').value = c.branch || 'main'; $('#cToken').value = c.token;
-  $('#cancel') && ($('#cancel').onclick = closeSheet);
-  $('#out') && ($('#out').onclick = () => { try{ localStorage.removeItem(CFG_KEY); }catch{} closeSheet(); location.reload(); });
+  $('#cCancel') && ($('#cCancel').onclick = closeSheet);
+  $('#cOut') && ($('#cOut').onclick = () => { try{ localStorage.removeItem(CFG_KEY); }catch{} closeSheet(); location.reload(); });
 
-  $('#save').onclick = async () => {
-    const b = $('#save'); b.disabled = true; b.textContent = '확인 중…';
+  $('#cSave').onclick = async () => {
+    const b = $('#cSave'); b.disabled = true; b.textContent = '확인 중…';
     const cfg = {
       owner: $('#cOwner').value.trim(), repo: $('#cRepo').value.trim(),
       branch: $('#cBranch').value.trim() || 'main', token: $('#cToken').value.trim()
