@@ -7,7 +7,7 @@
   "repo": "artist-tags-note-img",
   "base": "https://hiimmani.github.io/artist-tags-note-img/"
  },
- "updated": "2026-12-09T22:55:55.192Z",
+ "updated": "2026-12-11T15:00:34.987Z",
  "items": [
   {
    "id": "muzgzyd2j07hz",
@@ -7928,22 +7928,6 @@
    ],
    "ts": 1795238922865,
    "no": 496
-  },
-  {
-   "id": "mwpywic5298gq",
-   "name": "frost fog",
-   "tags": [],
-   "imgs": [
-    {
-     "k": "mwpywic5298gq",
-     "w": 832,
-     "h": 1216,
-     "thumb": "thumbs/mwpywic5298gq.webp",
-     "src": "images/mwpywic5298gq.webp"
-    }
-   ],
-   "ts": 1795238922866,
-   "no": 497
   },
   {
    "id": "mwpywicoyyknh",
