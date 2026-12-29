@@ -7,7 +7,7 @@
   "repo": "artist-tags-note-img",
   "base": "https://hiimmani.github.io/artist-tags-note-img/"
  },
- "updated": "2026-12-28T02:35:22.816Z",
+ "updated": "2026-12-29T08:18:25.024Z",
  "items": [
   {
    "id": "muzgzyd2j07hz",
@@ -14204,6 +14204,134 @@
    ],
    "ts": 1798425298892,
    "no": 868
+  },
+  {
+   "id": "my8foev9spil7",
+   "name": "mamenomoto",
+   "tags": [],
+   "imgs": [
+    {
+     "k": "my8foev9spil7",
+     "w": 832,
+     "h": 1216,
+     "thumb": "thumbs/my8foev9spil7.webp",
+     "src": "images/my8foev9spil7.webp"
+    }
+   ],
+   "ts": 1798532272174,
+   "no": 869
+  },
+  {
+   "id": "my8foevny2qm2",
+   "name": "kataruruni",
+   "tags": [],
+   "imgs": [
+    {
+     "k": "my8foevny2qm2",
+     "w": 832,
+     "h": 1216,
+     "thumb": "thumbs/my8foevny2qm2.webp",
+     "src": "images/my8foevny2qm2.webp"
+    }
+   ],
+   "ts": 1798532272175,
+   "no": 870
+  },
+  {
+   "id": "my8foew0q8wd4",
+   "name": "fuzichoco",
+   "tags": [],
+   "imgs": [
+    {
+     "k": "my8foew0q8wd4",
+     "w": 832,
+     "h": 1216,
+     "thumb": "thumbs/my8foew0q8wd4.webp",
+     "src": "images/my8foew0q8wd4.webp"
+    }
+   ],
+   "ts": 1798532272176,
+   "no": 871
+  },
+  {
+   "id": "my8foewenemq8",
+   "name": "rin yuu",
+   "tags": [],
+   "imgs": [
+    {
+     "k": "my8foewenemq8",
+     "w": 832,
+     "h": 1216,
+     "thumb": "thumbs/my8foewenemq8.webp",
+     "src": "images/my8foewenemq8.webp"
+    }
+   ],
+   "ts": 1798532272177,
+   "no": 872
+  },
+  {
+   "id": "my8foewx8b2o6",
+   "name": "akabane 1999",
+   "tags": [],
+   "imgs": [
+    {
+     "k": "my8foewx8b2o6",
+     "w": 832,
+     "h": 1216,
+     "thumb": "thumbs/my8foewx8b2o6.webp",
+     "src": "images/my8foewx8b2o6.webp"
+    }
+   ],
+   "ts": 1798532272178,
+   "no": 873
+  },
+  {
+   "id": "my8foexi744ix",
+   "name": "puracotte",
+   "tags": [],
+   "imgs": [
+    {
+     "k": "my8foexi744ix",
+     "w": 832,
+     "h": 1216,
+     "thumb": "thumbs/my8foexi744ix.webp",
+     "src": "images/my8foexi744ix.webp"
+    }
+   ],
+   "ts": 1798532272179,
+   "no": 874
+  },
+  {
+   "id": "my8foey61f8ur",
+   "name": "zain",
+   "tags": [],
+   "imgs": [
+    {
+     "k": "my8foey61f8ur",
+     "w": 832,
+     "h": 1216,
+     "thumb": "thumbs/my8foey61f8ur.webp",
+     "src": "images/my8foey61f8ur.webp"
+    }
+   ],
+   "ts": 1798532272180,
+   "no": 875
+  },
+  {
+   "id": "my8foeyr33uhz",
+   "name": "ask (askzy)",
+   "tags": [],
+   "imgs": [
+    {
+     "k": "my8foeyr33uhz",
+     "w": 832,
+     "h": 1216,
+     "thumb": "thumbs/my8foeyr33uhz.webp",
+     "src": "images/my8foeyr33uhz.webp"
+    }
+   ],
+   "ts": 1798532272181,
+   "no": 876
   }
  ]
 }
