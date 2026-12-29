@@ -7,7 +7,7 @@
   "repo": "artist-tags-note-img",
   "base": "https://hiimmani.github.io/artist-tags-note-img/"
  },
- "updated": "2026-12-29T08:19:36.377Z",
+ "updated": "2026-12-29T10:06:20.822Z",
  "items": [
   {
    "id": "muzgzyd2j07hz",
@@ -14492,6 +14492,38 @@
    ],
    "ts": 1798532272191,
    "no": 886
+  },
+  {
+   "id": "my8jjjiottfgz",
+   "name": "usuba kagero (initiative)",
+   "tags": [],
+   "imgs": [
+    {
+     "k": "my8jjjiottfgz",
+     "w": 832,
+     "h": 1216,
+     "thumb": "thumbs/my8jjjiottfgz.webp",
+     "src": "images/my8jjjiottfgz.webp"
+    }
+   ],
+   "ts": 1798538763384,
+   "no": 887
+  },
+  {
+   "id": "my8jjjj349wg1",
+   "name": "teita (88_taho)",
+   "tags": [],
+   "imgs": [
+    {
+     "k": "my8jjjj349wg1",
+     "w": 832,
+     "h": 1216,
+     "thumb": "thumbs/my8jjjj349wg1.webp",
+     "src": "images/my8jjjj349wg1.webp"
+    }
+   ],
+   "ts": 1798538763385,
+   "no": 888
   }
  ]
 }
